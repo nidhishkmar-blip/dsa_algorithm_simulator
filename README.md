@@ -1,52 +1,57 @@
-# DSA Algorithm Simulator in C
+# AlgoLab — DSA Algorithm Simulator
 
-## About the Project
+A beginner-friendly, modular DSA learning project with a C console application and a responsive browser interface.
 
-The DSA Algorithm Simulator is a menu-driven application developed in C to demonstrate important data structures and algorithms. It is designed to help students understand how algorithms operate through practical execution.
+## Project structure
 
-## Modules
+- `src/` — core C modules: sorting, recursion, heaps, binary search tree, hashing, and graph traversal.
+- `include/` — C header files and function declarations.
+- `web/` — HTML, CSS, and JavaScript interface for interactive browser demonstrations.
+- `Makefile` — build commands for the C console app.
 
-- **Sorting:** Merge Sort, Quick Sort, Heap Sort
-- **Recursion:** Factorial, Fibonacci, Tower of Hanoi
-- **Heaps:** Min-Heap, Max-Heap, insertion, deletion
-- **Binary Search Tree:** Insertion, search, deletion, tree traversals
-- **Hashing:** Hash table with linear probing
-- **Graphs:** Breadth-First Search (BFS), Depth-First Search (DFS)
+## Run the C application
 
-## Technologies
+Install GCC and open a terminal in the project root.
 
-- C programming language
-- GCC compiler
-- Visual Studio Code
-- Git and GitHub
-
-## How to Run
-
-Compile the source files from the project root:
-
-```bash
-gcc -std=c11 -Wall -Wextra -Iinclude src/*.c -o dsa.exe
-```
-
-Run on Windows PowerShell:
+Windows PowerShell:
 
 ```powershell
+gcc -std=c11 -Wall -Wextra -Iinclude src/*.c -o dsa.exe
 .\dsa.exe
 ```
 
-## Learning Objectives
+Linux/macOS:
 
-- Understand common sorting algorithms.
-- Practice recursion.
-- Implement heaps and priority queues.
-- Perform binary search tree operations.
-- Understand hash tables and collision handling.
-- Implement graph traversal algorithms.
+```bash
+gcc -std=c11 -Wall -Wextra -Iinclude src/*.c -o dsa
+./dsa
+```
 
-## Future Improvements
+## Run the website locally
 
-- AVL tree insertion and deletion
-- Threaded binary trees
-- Iterative tree traversals
-- Array-based binary tree representation
-- Interactive browser-based visualizations
+Python is only used as a simple local web server; it does not run the C algorithms.
+
+From the project root:
+
+```powershell
+python -m http.server 8000
+```
+
+Open [http://localhost:8000/web/](http://localhost:8000/web/).
+
+The browser currently provides interactive visual demonstrations using JavaScript. The C console modules in `src/` are separate and are not yet connected to the website through WebAssembly.
+
+## Website modules
+
+- Sorting studio: merge sort, quick sort, heap sort
+- Recursion lab: factorial, Fibonacci, Tower of Hanoi move count
+- Heap operations: min-heap/max-heap insertion and root deletion
+- BST: insert and traversals
+- Graphs: BFS and DFS
+- Hash table: insertion, search, linear probing
+
+## Notes
+
+- Source code and website files can be edited in VS Code and pushed to GitHub normally.
+- Do not commit the generated `dsa.exe` binary; compile it locally when needed.
+- Planned C-side extensions include AVL deletion, threaded binary trees, iterative tree traversals and array-based binary tree representation.
